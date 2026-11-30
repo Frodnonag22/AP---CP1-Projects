@@ -4,38 +4,71 @@ GET turtle FROM python library
 GET random FROM python library
 
 FUNCTION setup_screen
-    #Job: create the screen and the drawing turtle
+    # Job: create the screen and the drawing turtle
     SET turtle screen to bg_color
     SET turtle color to maze_color
 
-FUNCTION carve_path(grid)
-    # Job: mark a path from the top-left to the bottom-right
-
-FUNCTION draw_column(x, y)
-    # Job: draw a column
-
-FUNCTION draw_row(x, y)
-    # Job: draw a row
-    REPEAT for each row
-        REPEAT for each space in row
-            IF space is 1
-                THEN DRAW a vertical line
+SET all_columns = list of lists with values pertaining to wall or path
+FUNCTION draw_columns
+    # Job: draw all columns
+    REPEAT for each columns in all_columns
+        REPEAT for each column in columns
+            SET chance_of_wall to random # between 1 and 10
+            IF column is 0 or 1
+                IF chance_of_wall <= 7
+                    THEN SET line_value to 0
+                ELSE
+                    THEN SET line_value to 1
+            ELSE IF column is 2 or 3
+                THEN SET line_value %= 2
+            turtle pen down
+            IF line_value is 1
+                THEN DRAW a horizontal line
                 THEN turtle lift pen
-                THEN turtle goes to next line
+                THEN turtle goes to next location
             ELSE
                 THEN turtle lift pen
-                THEN turtle goes to next line
+                THEN turtle goes to next location
+        turtle lift pen
+        turtle goes to new column
+
+SET all_rows = list of lists with values pertaining to wall or path with 2 and 3 as where the guarenteed path is
+FUNCTION draw_rows
+    # Job: draw all rows
+    REPEAT for each rows in all_rows
+        REPEAT for each row in rows
+            SET chance_of_wall to random # between 1 and 10
+            IF row is 0 or 1
+                IF chance_of_wall <= 7
+                    THEN SET line_value to 0
+                ELSE
+                    THEN SET line_value to 1
+            ELSE IF row is 2 or 3
+                THEN SET line_value %= 2
+            turtle pen down
+            IF line_value is 1
+                THEN DRAW a vertical line
+                THEN turtle lift pen
+                THEN turtle goes to next location
+            ELSE
+                THEN turtle lift pen
+                THEN turtle goes to next location
+        turtle lift pen
+        turtle goes to new row
         
 
 FUNCTION generate_maze
     # Job: build the grid, carve the path, then fill in random walls
     DRAW vertical walls
     DRAW horizontal walls with entrance and exit
-    CALL draw_row
-    CALL draw_column
+    CALL draw_rows
+    CALL draw_columns
 
 FUNCTION draw_maze(pen, grid)
     # Job: draw every cell in the grid
+    pause turtle screen so all drawing happens instantaneously
+    CALL generate_maze 
+    unpause tutrle screen
 
 FUNCTION main
     # Job: put it all together
@@ -45,3 +78,12 @@ FUNCTION main
     CALL
     CALL
     CALL
+
+example maze:
+       _ _ _ _ _ 
+    | |_  |  _|_|
+    |_  |  _|   |
+    |_   _|   |_|
+    | |  _|_|   |
+    |_ _   _  | |
+    |_|_ _ _|_| |
