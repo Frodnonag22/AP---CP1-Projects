@@ -56,7 +56,6 @@ FUNCTION draw_rows
         turtle lift pen
         turtle goes to new row
         
-
 FUNCTION generate_maze
     # Job: build the grid, carve the path, then fill in random walls
     DRAW vertical walls
@@ -64,20 +63,11 @@ FUNCTION generate_maze
     CALL draw_rows
     CALL draw_columns
 
-FUNCTION draw_maze(pen, grid)
-    # Job: draw every cell in the grid
+FUNCTION draw_maze
+    # Job: draw every the maze
     pause turtle screen so all drawing happens instantaneously
     CALL generate_maze 
     unpause tutrle screen
-
-FUNCTION main
-    # Job: put it all together
-    CALL
-    CALL
-    CALL
-    CALL
-    CALL
-    CALL
 
 example maze:
        _ _ _ _ _ 
