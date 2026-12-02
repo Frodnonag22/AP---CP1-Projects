@@ -2,63 +2,118 @@
 
 import turtle as t
 import random as r
-import time
 
-t.speed(0)
 screen = t.Screen()
 artist = t.Turtle()
+artist.speed(0)
 
 def setup_screen():
     """Sets up the Turtle screen"""
     screen.bgcolor("Black")
     artist.color("White")
 
+def carve_path(generation_selection):
+    """Chooses the guarenteed path"""
+    if generation_selection == 1:
+        return [[0, 0, 0, 2, 2], [0, 0, 0, 0, 0], [0, 0, 0, 2, 2], [2, 0, 2, 0, 0], [2, 0, 0, 0, 0], [2, 2, 0, 0, 0]]
+    else:
+        return [[2, 0, 2, 2, 2], [0, 2, 0, 0, 0], [2, 2, 0, 0, 0], [0, 0, 2, 2, 2], [0, 0, 0, 0, 0], [2, 2, 2, 0, 0]]
+
 def draw_walls():
+    """Draws the outer walls of the maze and the openings"""
     artist.up()
-    artist.goto(-60, 60)
-    artist.fd(20)
+    artist.goto(-120, 120)
+    artist.fd(40)
     artist.down()
-    artist.goto(60, 60)
-    artist.goto(60,-60)
+    artist.goto(120, 120)
+    artist.goto(120,-120)
     artist.up()
-    artist.goto(40,-60)
+    artist.goto(80,-120)
     artist.down()
-    artist.goto(-60,-60)
-    artist.goto(-60, 60)
+    artist.goto(-120,-120)
+    artist.goto(-120, 120)
+
+def draw_rows():
+    """Draws all the vertical walls"""
+    all_rows = carve_path(1)
+    artist.up()
+    distance = 0
+    for row in all_rows:
+        distance += 40
+        for wall in row:
+            if wall == 2:
+                artist.up()
+                artist.fd(40)
+            else:
+                wall_chance = r.randint(1, 10)
+                if wall_chance >= 7:
+                    artist.up()
+                    artist.fd(40)
+                    artist.down()
+                    artist.right(90)
+                    artist.fd(40)
+                    artist.right(180)
+                    artist.fd(40)
+                    artist.right(90)
+                else:
+                    artist.up()
+                    artist.fd(40)
+        artist.up()
+        artist.goto(120, 120)
+        artist.right(90)
+        artist.fd(distance)
+        artist.right(90)
+        artist.fd(240)
+        artist.right(180)
+    artist.left(90)
 
 def draw_columns():
-    """Draws all the walls"""
-    all_columns = [[2, 0, 0, 0, 0], [0, 2, 0, 0, 0], [0, 0, 2, 0, 0], [0, 0, 0, 2, 0], [0, 0, 0, 0, 2]]
+    """Draws all the horizontal walls"""
+    all_columns = carve_path(2)
     artist.up()
+    distance = 0
     for column in all_columns:
+        distance += 40
         for wall in column:
-            chance_of_wall = r.randint(1, 10)
-            if wall == 0 or wall == 1:
-                if chance_of_wall < 7:
-                    line_value = 0
-                else:
-                    line_value = 1
-            elif wall == 2 or wall == 3:
-                line_value = wall % 2
-            artist.fd(20)
-            if line_value == 1:
-                artist.right(90)
-                artist.fd(20)
-                artist.right(180)
-                artist.fd(20)
-                artist.right(90)
+            if wall == 2:
                 artist.up()
-                artist.fd(20)
-                artist.down()
+                artist.fd(40)
             else:
-                artist.up()
-                artist.fd(20)
+                wall_chance = r.randint(1, 10)
+                if wall_chance >= 7:
+                    artist.up()
+                    artist.fd(40)
+                    artist.down()
+                    artist.right(90)
+                    artist.fd(40)
+                    artist.right(180)
+                    artist.fd(40)
+                    artist.right(90)
+                else:
+                    artist.up()
+                    artist.fd(40)
+        artist.up()
+        artist.goto(-120, 120)
+        artist.right(90)
+        artist.fd(distance)
+        artist.right(90)
+        artist.fd(240)
+        artist.right(180)
+    artist.left(90)
 
-setup_screen()
-draw_walls()
-draw_columns()
+def draw_maze():
+    """Draws the maze"""
+    setup_screen()
+    draw_walls()
+    draw_rows()
+    draw_columns()
+
+def main():
+    """Makes the maze appear all at once"""
+    screen.tracer(0)
+    draw_maze()
+    screen.update()
+
+main()
+
 t.exitonclick()
-
-print()
-
-all_rows = [[2, 0, 0, 0, 0], [0, 2, 0, 0, 0], [0, 0, 2, 0, 0], [0, 0, 0, 2, 0], [0, 0, 0, 0, 2]]
