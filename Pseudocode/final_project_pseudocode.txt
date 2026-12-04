@@ -1,0 +1,106 @@
+# AP Final Project Pseudocode
+
+IMPORT random FROM python library
+
+DEFINE wolfos_user_turn(user_health and wolfos_health):
+    OUTPUT ""Hello player and your current stats are: \nHealth: 20 \nArmor Class: 15 \nAttack: D20"
+    GET type_attack FROM user
+    IF type_attack is 1:
+        THEN GET attack FROM user
+        THEN IF attack is 1:
+            THEN IF wolfos_armor is less than random number between 1 and 20:
+                THEN SET damage to random number between 1 and 8
+                THEN wolfos_health subtract damage
+                THEN OUTPUT "You dealt {damage} damage to the Wolfos
+            THEN ELSE:
+                THEN OUTPUT "You missed    
+        THEN ELSE IF attack is 2:
+            THEN IF wolfos_armor less than or equal to random number between 1 and 20:
+                THEN SET damage to random number between 2 and 16
+                THEN wolfos_health subtract damage
+                THEN OUTPUT "You dealt {damage} damage to the Wolfos
+            THEN ELSE:
+                THEN OUTPUT "You missed    
+        THEN ELSE:
+            THEN IF wolfos_armor less than or equal to random number between 1 and 20:
+                THEN wolfos_health subtract 4
+                THEN OUTPUT ""You dealt 4 damage to the Wolfos"
+            THEN ELSE:
+                THEN OUTPUT "You missed    
+    ELSE IF type_attack is 2:
+        THEN GET attack FROM user
+            THEN IF wolfos_armor less than or equal to random number between 1 and 20:
+                THEN SET damage to random number between 2 and 16
+                THEN wolfos_health subtract damage
+                THEN OUTPUT "You dealt {damage} damage to the Wolfos
+            THEN ELSE:
+                THEN OUTPUT "You missed
+            THEN SET damage to random number between 1 and 8
+            THEN user_health subtract damage
+            THEN OUTPUT "You dealt {damage} damage to yourself
+        THEN ELSE IF attack is 2:
+            THEN IF wolfos_armor less than or equal to random number between 1 and 20:
+                THEN SET damage to random number between 4 and 32
+                THEN wolfos_health subtract damage
+                THEN OUTPUT "You dealt {damage} damage to the Wolfos"
+            THEN ELSE:
+                THEN OUTPUT "You missed"
+            THEN SET damage to random number between 1 and 8
+            THEN user_health subtract damage
+            THEN OUTPUT "You dealt {damage} damage to yourself"
+        THEN ELSE:
+            THEN IF wolfos_armor less than or equal to random number between 1 and 20:
+                THEN wolfos_health subtract 8
+                THEN OUTPUT "You dealt 8 damage to the Wolfos"
+            THEN ELSE:
+                THEN OUTPUT "You missed"
+            THEN user_health subtract random number between 1 and 8
+            THEN OUTPUT "You dealt {damage} damage to yourself"
+    ELSE IF type_attack is 3:
+        THEN SET user_health add 8
+    RETURN wolfos_health and user_health
+
+DEFINE wolf_turn(user_health and wolfos_health):
+    SET wolfos_move to random number between 1 and 2
+    IF wolfos_move is 1:
+        THEN OUTPUT "Wolfos selected normal attack!"
+        THEN SET wolfos_roll to random number between 1 and 20
+        THEN SET wolfos_attack to random number between 1 and 3
+        THEN IF wolfos_attack is 1:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract random number between 1 and 8
+        THEN ELSE IF wolfos_attack is 2:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract random number between 2 and 16
+        THEN ELSE:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract 4
+                THEN OUTPUT "Wolfos dealt 4 damage"
+    ELSE:
+        THEN OUTPUT "Wolfos selected wild attack!"
+        THEN SET wolfos_roll to random number between 1 and 20
+        THEN SET wolfos_attack to random number between 1 and 3
+        THEN IF wolfos_attack is 1:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract random number between 1 and 8
+            THEN wolfos_health subtract random number between 1 and 8
+        THEN ELSE IF wolfos_attack is 2:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract random number between 2 and 16
+            THEN wolfos_health subtract random number between 1 and 8
+        THEN ELSE:
+            THEN IF wolfos_roll is less than or equal to user_defence:
+                THEN user_health subtract 8
+                THEN OUTPUT "Wolfos dealt 8 damage"
+            THEN wolfos_health subtract random number between 1 and 8
+    return wolfos_health and user_health
+
+DEFINE ghost_turn(user_health, ghost_health)
+    GET ghost_hit FROM user
+    IF ghost_hit is 3:
+        THEN OUTPUT "You hit the ghost!"
+        THEN ghost_health subtract 1
+    ELSE: 
+        THEN OUTPUT "You missed the ghost."
+        THEN OUTPUT "The ghost attcks"
+        THEN user_health subtract 8
