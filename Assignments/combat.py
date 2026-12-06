@@ -1,34 +1,7 @@
 # AP combat program
 
-import sys as s
 import random as r
-import time as t
 
-def clear_terminal():
-    """clears the terminal"""
-    print("\033[H\033[J", end="")
-
-clear_terminal()
-
-def cool_input(prompt: str, delay: float = 0.05):
-  """Types out inputs slowly"""
-  for character in prompt:
-    s.stdout.write(f"{character}")
-    s.stdout.flush()
-    t.sleep(delay)
-  return input()
-
-red = "\033[38;5;196m"
-orange = "\033[38;5;208m"
-yellow = "\033[38;5;226m"
-yel_green = "\033[38;5;118m"
-green = "\033[38;5;46m"
-cyan = "\033[38;5;51m"
-blue = "\033[38;5;21m"
-purple = "\033[38;5;129m"
-magenta = "\033[38;5;201m"
-pink = "\033[38;5;213m"
-white = "\033[37m"
 modifier = 0
 enemy_health = 30
 enemy_armor = 12
@@ -39,21 +12,9 @@ titles = ["Brave", "Wise", "Wanderer", "DreamWeaver"]
 weak_attacks = ["Stab", "Cantrip", "Crossbow Shot", "Cloud of Daggers"]
 strong_attacks = ["Slash", "AoE Attack", "Dual Crossbow", "Viscious Mockery"]
 simple_attacks = ["Punch", "Magic Missile", "Bow and Arrow", "Dissonant Whispers"]
-name = cool_input("What is your name? ")
-fight_class = int(cool_input("What fighter class are you? \n1. Fighter (Sword atacks) \n2. Mage (Magic attacks) \n3. Ranger (Ranged attacks) \n4. Bard (Little bit of all) \n"))
+name = input("What is your name? ")
+fight_class = int(input("What fighter class are you? \n1. Fighter (Sword atacks) \n2. Mage (Magic attacks) \n3. Ranger (Ranged attacks) \n4. Bard (Little bit of all) \n"))
 fleed = False
-
-# Next 3 functions DO NOT COUNT for grading rubric
-def print(text: str = "", delay: float = 0.05, end = "\n"):
-    """Types out text slowly"""
-    for char in text:
-        s.stdout.write(f"{char}")
-        s.stdout.flush()
-        t.sleep(delay)
-    s.stdout.write(end)
-    s.stdout.flush()
-
-
 
 def user_turn(user_health, enemy_health, fleed):
     print(f"Hello {name} the {titles[fight_class-1]}, your current stats are: \nHealth: {user_health} \nArmor Class: {user_defence} \nAttack: D20 + {modifier}")
@@ -158,26 +119,20 @@ def wolf_turn(user_health, enemy_health):
     return enemy_health, user_health
 
 
-print("You have encountered a Dire wolf!")
+print("You have encountered a wild wolfos!")
+starter = 3
 while True:
     while enemy_health > 0 and user_health > 0:
         if starter%2 == 1:
-            enemy_health, user_health, fleed = user_turn(user_health, enemy_health, fleed)
+            enemy_health, user_health, = user_turn(user_health, enemy_health)
         else:
-            enemy_health, user_health = wolf_turn(user_health, enemy_health)
+            enemy_health, user_health = wolfos_turn(user_health, enemy_health)
         starter += 1
-        if enemy_health <= 0 and fleed:
-            print("You successfully fleed from the wolf")
-        elif enemy_health <= 0:
-            print("You have defeated the dire wolf")
+        if enemy_health <= 0:
+            print("You have defeated the wolfos")
             modifier += 1
         elif user_health <= 0:
             print("You died")
         else:
             pass
-    play_again = input("Would you like to play again?")
-    if "ye" in play_again:
-        user_health = 30+modifier
-        enemy_health = 30
-    else:
         break
