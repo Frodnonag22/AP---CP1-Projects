@@ -11,6 +11,7 @@ wolfos_health = 15
 items = ["bottle 1", "fairy"]
 notes = ["Wolfos weaknesses: Simple creature, 15 health"]
 defeated_ghost = False
+defeated_dragon = False
 
 def check_notes(notes):
     print()
@@ -93,6 +94,7 @@ def wolfos_combat(user_health, wolfos_health, items, strength_modifier):
             print()
         else:
             pass
+    return user_health, strength_modifier, items
 
 def ghost_combat(user_health, items, dexterity_modifier):
     # Runs the fight against the ghost
@@ -152,8 +154,8 @@ def dragon_combat(user_health, dexterity_modifier, strength_modifier):
             print("You used the wrong item.")
             print("The dragon attacks")
             print("The dragon dealt 8 damage")
-            print(f"Current health is {user_health}")
             user_health -= 8
+            print(f"Current health is {user_health}")
             print()
         if dragon_health <= 0:
             print("You killed the dragon!!")
@@ -170,21 +172,34 @@ def dragon_combat(user_health, dexterity_modifier, strength_modifier):
             print("You died")
         dragon_location += 1
         if defeated_dragon:
-            pass
+            print("The dragon's head falls from the sky, shattering on impact. The dust gathers to form a large key. you pick it up.")
+            items.append("Large key")
         else:
             if dragon_location%2 == 0:
-                print("The dragon lunges into the air!")
+                print("The dragon launches into the air!")
             elif dragon_location%2 == 1:
-                print("The dragon lands back down!")
+                print("The dragon lunges to the floor")
     return defeated_dragon, user_health
 
-"""def run_game():
-    """"""Runs the game""""""
-    print("You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground cave. as you aproach, ", end="")
-    wolfos_combat(user_health, wolfos_health, items, strength_modifier)
-    main_room()
+def run_game(user_health, items, strength_modifier):
+    """Runs the game"""
+    while user_health > 0 and not defeated_dragon:
+        print("You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground room. as you aproach, ", end="")
+        user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)
+        if user_health <= 0:
+            continue
+        else:
+            print("Now, with the wolfos dead, you enter the tunnel.")
+            print("You enter the room and see a table in the middle, a strange fireplace on the wall and 8 diferent doors.")
+            print("The entrance slams shut behind you. You turn around to see chains coming from each corner towards the center of the large door.")
+            print("The chains conects and melt into a large padlock that can only be unlcoked with a specific key.")
+            print("You take a second look around the room. You see that the 8 different doors each have an emblem above them.")
+            print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
+            main_room()
 
 def main_room():
-    """"""Runs the central room of the game""""""
+    """Runs the central room of the game"""
+    print("")
+    action = int(input())
 
-run_game()"""
+run_game(user_health, items, strength_modifier)

@@ -1,0 +1,7 @@
+    print("Now, with the wolfos dead, you enter the tunnel.")
+            print("You enter the room and see a table in the middle, a strange fireplace on the wall and 8 diferent doors.")
+            print("The entrance slams shut behind you. You turn around to see chains coming from each corner towards the center of the large door.")
+            print("The chains conects and melt into a large padlock that can only be unlcoked with a specific key.")
+            print("You take a second look around the room. You see that the 8 different doors each have an emblem above them.")
+            print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
+            main_room()

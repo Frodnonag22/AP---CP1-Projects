@@ -132,11 +132,11 @@ DEFINE ghost_combat(user_health, items):
 
 DEFINE dragon_combat(user_health):
     # Runs the fight against the final boss
-    SET dragon_health to 80
+    SET dragon_health to 40
     SET dragon_location to 1
     WHILE dragon_health is more than 0 AND user_health is more than 0:
         GET dragon_hit FROM user
-        CHECK IF dragon_hit is the same as dragon_location%2 AND random number between 1 and 20 + dexterity_modifier + strength_modifier is greater than 10
+        CHECK IF dragon_hit is the same as dragon_location%2 AND random number between 1 and 20 + dexterity_modifier + strength_modifier is greater than 12
             THEN OUTPUT "You hit the dragon!"
             THEN dragon_health subtract random number between 1 and 10 + dexterity_modifier + strength_modifier
         CHECK ELSE IF dragon_hit is the same as dragon_location:
@@ -144,13 +144,28 @@ DEFINE dragon_combat(user_health):
             THEN OUTPUT "The dragon attacks"
             THEN SET damage to random number between 1 and 8
             THEN OUTPUT "The dragon dealt {damage} damage"
+            THEN OUTPUT "current health is {user_health}"
         ELSE IF dragon_hit is not the same as dragon_location: 
             THEN OUTPUT "You used the wrong item."
             THEN OUTPUT "The dragon attcks"
             THEN OUTPUT "The dragon dealt 8 damage"
             THEN user_health subtract 8
+            THEN OUTPUT "current health is {user_health}"
     CHECK IF dragon_health is 0:
-        SET defeated_dragon to TRUE
+        THEN SET defeated_dragon to TRUE
+    CHECK ELSE IF user_health is 0 AND fairy is in items
+        THEN remove fairy from items
+        THEN add bottle to items
+        THEN SET user_health to 40
+    CHECK ELSE IF user_health is 0
+        THEN OUTPUT "you died"
+    CHECK IF defeated_dragon is True
+        THEN PASS
+    ELSE
+        CHECK IF dragon_location%2 is 0
+            THEN OUTPUT "The dragen launches into the air"
+        ELSE
+            THEN OUTPUT "The dragon lunges to the floor"
     RETURN defeated_dragon and user_health
 
 DEFINE run_game(none):
@@ -161,3 +176,5 @@ DEFINE run_game(none):
 
 DEFINE main_room(none):
     # Runs the central room of the game
+    GET action FROM user
+    
