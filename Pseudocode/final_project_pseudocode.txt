@@ -8,8 +8,11 @@ SET strength_modifier to 0
 SET dexterity_modifier to 0
 SET user_defence to 15
 SET wolfos_health to 15
-SET items to list of: bottles 1 and 2, and notebook
+SET items to list of: 2 bottles, and notebook
 SET notes to list of: "Wolfos weaknesses: Simple creature, 15 health", 
+SET ice_trap to true
+SET defeated_dragon to False
+SET defeated_ghost to False
 
 DEFINE check_notes():
     OUTPUT ""
@@ -69,12 +72,12 @@ DEFINE wolfos_combat(user_health, wolfos_health, items, strength_modifier):
     # Runs the fight against the wolfos
     OUTPUT "you encounter a wolfos"
     SET starter to 1
-    WHILE wolfos_health is greater than 0 AND user_health is greater than 0:
-        CHECK IF starter % 2 is 1:
-            THEN SET wolfos_health AND user_health to CALL wolfos_user_turn(user_health, wolfos_health, strength_modifier)
+    WHILE wolfos_health is greater than 0 and user_health is greater than 0:
+        CHECK IF starter is odd:
+            THEN SET wolfos_health and user_health to CALL wolfos_user_turn(user_health, wolfos_health, strength_modifier)
             THEN OUTPUT ""
         ELSE:
-            THEN wolfos_health AND user_health to CALL wolfos_turn(user_health, wolfos_health)
+            THEN wolfos_health and user_health to CALL wolfos_turn(user_health, wolfos_health)
             THEN OUTPUT ""
         SET starter plus 1
         CHECK IF user_health is less than or equal to 0 and "fairy" is in items:
@@ -93,15 +96,16 @@ DEFINE wolfos_combat(user_health, wolfos_health, items, strength_modifier):
         ELSE:
             THEN PASS
         END LOOP
+    RETURN user_health, wolfos_health, items, strength_modifier
 
 DEFINE ghost_combat(user_health, items):
     # Runs the fight against the ghost
     SET ghost_health to 6
     OUTPUT "Health is currently {user_health}"
     OUTPUT "The ghost split into 6, which do you want to shoot (1-6): " (no indent afterwards)
-    WHILE ghost_health is more than 0 AND user_health is more than 0:
+    WHILE ghost_health is more than 0 and user_health is more than 0:
         GET ghost_hit FROM user
-        CHECK IF ghost_hit is 3 AND random number between 1 and 20 + dexterity_modifier is greater than 10:
+        CHECK IF ghost_hit is 3 and random number between 1 and 20 + dexterity_modifier is greater than 10:
             THEN OUTPUT "You hit the ghost!"
             THEN ghost_health subtract 1
         ELSE IF ghost_hit is not 3: 
@@ -114,14 +118,15 @@ DEFINE ghost_combat(user_health, items):
             THEN OUTPUT "The ghost attcks"
             THEN OUTPUT "The ghost dealt 4 damage"
             THEN user_health subtract 4
-        CHECK IF ghost_health > 0 AND user_health > 0:
+        CHECK IF ghost_health > 0 and user_health > 0:
             OUTPUT "Health is currently {user_health}"
             THEN OUTPUT "The ghost split into 6 again, which do you want to shoot (1-6): " (no indent afterwards)
         CHECK IF ghost_health is 0:
             THEN SET defeated_ghost to TRUE
             THEN SET dexterity_modifier to 3
+            THEN add key_shard8 to items
             THEN add hammer to items
-        CHECK ELSE IF user_health is 0 AND "fairy" in items:
+        CHECK ELSE IF user_health is 0 or less and "fairy" in items:
             THEN OUTPUT "Your fairy has saved you, you are back at full health"
             THEN remove "fairy" to items
             THEN add "bottle" to items
@@ -134,9 +139,9 @@ DEFINE dragon_combat(user_health):
     # Runs the fight against the final boss
     SET dragon_health to 40
     SET dragon_location to 1
-    WHILE dragon_health is more than 0 AND user_health is more than 0:
+    WHILE dragon_health is more than 0 and user_health is more than 0:
         GET dragon_hit FROM user
-        CHECK IF dragon_hit is the same as dragon_location%2 AND random number between 1 and 20 + dexterity_modifier + strength_modifier is greater than 12
+        CHECK IF dragon_hit is the same as dragon_location%2 and random number between 1 and 20 + dexterity_modifier + strength_modifier is greater than 12
             THEN OUTPUT "You hit the dragon!"
             THEN dragon_health subtract random number between 1 and 10 + dexterity_modifier + strength_modifier
         CHECK ELSE IF dragon_hit is the same as dragon_location:
@@ -144,6 +149,7 @@ DEFINE dragon_combat(user_health):
             THEN OUTPUT "The dragon attacks"
             THEN SET damage to random number between 1 and 8
             THEN OUTPUT "The dragon dealt {damage} damage"
+            THEN subtract damage from user_health
             THEN OUTPUT "current health is {user_health}"
         ELSE IF dragon_hit is not the same as dragon_location: 
             THEN OUTPUT "You used the wrong item."
@@ -153,7 +159,7 @@ DEFINE dragon_combat(user_health):
             THEN OUTPUT "current health is {user_health}"
     CHECK IF dragon_health is 0:
         THEN SET defeated_dragon to TRUE
-    CHECK ELSE IF user_health is 0 AND fairy is in items
+    CHECK ELSE IF user_health is 0 or less and fairy is in items
         THEN remove fairy from items
         THEN add bottle to items
         THEN SET user_health to 40
@@ -162,19 +168,225 @@ DEFINE dragon_combat(user_health):
     CHECK IF defeated_dragon is True
         THEN PASS
     ELSE
-        CHECK IF dragon_location%2 is 0
+        CHECK IF dragon_location is even
             THEN OUTPUT "The dragen launches into the air"
         ELSE
             THEN OUTPUT "The dragon lunges to the floor"
     RETURN defeated_dragon and user_health
 
+
+
+DEFINE forest_room(items)
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        GET action FROM user
+        CHECK IF action is 1 and key_shard1 is not in items
+            THEN OUTPUT "You found a key shard! You pick it up"
+            add "Key shard 1" to items
+        CHECK ELSE IF action is 2 and ice_trap is true
+            THEN OUTPUT "You found what looks like a key shard, but there is a light blue aura around it."
+            THEN GET action FROM user
+            CHECK IF action is 1
+                THEN SET user_health to 4 less
+                THEN OUTPUT "It was an ice trap! You take 4 damage"
+                SET ice_trap to false
+            ELSE 
+                THEN OUTPUT ""
+        CHECK ELSE IF action is 2
+            THEN OUTPUT "There is noting on the tree"
+        CHECK ELSE IF action is 3
+            THEN OUTPUT "There is a carving into the tree. It says '2-3-1' on it. You wonder what it means"
+        ELSE: 
+            RETURN to main_room()
+
+DEFINE cave_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        GET action FROM user
+        CHECK IF action is 1
+            THEN OUTPUT "Bomb has been added to your gear"
+            THEN add "bomb" to items
+        CHECK ELSE IF action is 2
+            CHECK IF "bomb" is in items
+                CHECK IF key_shard2 not in items
+                    THEN OUTPUT "The wall blows up, and you can see a box and a hole in the ground. You push the box into the hole. It drops a key shard from the ceiling! You pick it up"
+                    THEN add key_shard2 to items
+                ELSE:
+                    OUTPUT "The wall blows up, and everything is as you had left it"
+            ELSE
+                OUTPUT "Maybe if you had a bomb, you could blow this up"
+        ELSE: 
+            RETURN to main_room()
+
+DEFINE electricity_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        OUTPUT "'YO, OVER HERE!' it comes from a voice in the walls. 'I dont know if you have solved the puzzle yet, but the switch order is clued somewhere in this dungeon!'"
+        CHECK IF key_shard3 not in items
+            OUTPUT "There are 2 tendrils across a wall of electricity. If you could get past, you might be able to do something."
+            GET switch_order FROM user
+            CHECK IF switch_order is 2, 3, 1
+                OUTPUT "The wall of electricity disappears. The two tendrils shrivel. You collect the items they drop. One is a key shard, the other is a strange pair of boots. You put them on. Your jump height doubles."
+                SET jump_distance to 2
+                add key_shard3 to items
+                add boots to items
+        ELSE:
+            OUTPUT There is nothing left to do in here
+            RETURN to main_room()
+
+DEFINE castle_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        OUTPUT "Theres a trio of paintings on the walls here. The first one has a ghost on it."
+        GET action FROM user
+        CHECK IF action is 1
+            OUTPUT "You hit it,"
+            OUTPUT "It moves to painting 3"
+            GET action FROM user
+            CHECK IF action is 3
+                OUTPUT "You hit it,"
+                OUTPUT "It moves to painting 2"
+                GET action FROM user
+                CHECK IF action is 2
+                    OUTPUT "All of the paintings have been eliminated, you grab the key shard from the burning painting as you leave the room"
+                    add key_shard4 to items
+                    RETURN to main_room()
+                ELSE:
+                    OUTPUT "Wrong painting"
+            ELSE:
+                OUTPUT "Wrong painting"
+        ELSE:
+            OUTPUT "Wrong painting"
+
+DEFINE fire_room()
+    paths [4, 1, 3, 2, 6, 5, 8, 7]
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        OUTPUT "You enter a strange room. Along the edges, fire is spewed out in a column of flames. There are also a lot of random columns in the room. you approach two and a wall of flame appears."
+        OUTPUT "There are numbers on the floor, if the number aligns with the code, choose it."
+        LOOP for every path in paths
+            WHILE True
+                GET direction FROM user
+                CHECK IF direction is the same as path
+                    break
+                ELSE
+                    OUTPUT "You step into flames, your arms burn and you take 8 damage"
+                    user_health subtract 8
+                CHECK IF user_health is less than 1
+                    
+        RETURN to main_room()
+
+DEFINE water_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        CHECK IF key_shards 1, 2, 4, and 7 are in items and key_shard6 not in items
+            OUTPUT "Water level has risen enough to get key shard. You grab it"
+            add key_shard6 to items
+        ELSE
+            OUTPUT "Nothing to do here"
+        RETURN to main_room()
+
+DEFINE shadow_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        OUTPUT "There is a subtle slope upwards in this room. Strange shadows lie on the floor, you carefully avoid them."
+        OUTPUT "You reach a large pit far to long for any normal person to cross."
+        GET action FROM user
+        CHECK IF action is 1 and boots in items and key_shard7 not in items and jump_distance is 2
+            OUTPUT "You jump across like its no big deal, you leap over and land almost perfectly to grab the key shard off the altar"
+            OUTPUT "You jump back across and go back to the main room to search for more keys"
+            add key_shard7 to items
+        OUTPUT "Nothing left to do here then"
+        RETURN to main_room()
+
+DEFINE spirit_room()
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        CHECK IF defeated_ghost OR key_shard1-7 are not in items:
+            OUTPUT "There is nothing to do in here right now"
+        ELSE:
+            ghost_combat(user_health, items)
+        RETURN to main_room()
+
+DEFINE main_room(items):
+    # Runs the central room of the game
+    OUTPUT description of room
+    WHILE True
+        CHECK IF defeated_dragon:
+            END LOOP
+        CHECK IF defeated_ghost and not defeated_dragon:
+            OUTPUT "A large door suddenly appears opposite of the larger door. 8 large peices, shaped perfectly for your key shards. You put the keys in and the door opens to reveal a large open area. When the dragon lunges from the lava pool in the middle"
+            dragon_combat(user_health)
+        GET action FROM user
+        CHECK IF action is 1
+            CALL forest_room()
+        ELSE IF action is 2
+            CALL cave_room()
+        ELSE IF action is 3
+            CALL electricity_room()
+        ELSE IF action is 4
+            CALL castle_room()
+        ELSE IF action is 5
+            CALL fire_room()
+        ELSE IF action is 6
+            CALL water_room()
+        ELSE IF action is 7
+            CALL shadow_room()
+        ELSE IF action is 8
+            CALL spirit_room()
+        ELSE IF action is 9
+            OUTPUT "You check the fireplace. The red ice around it is slowly melting"
+            OUTPUT "The fireplace then speaks"
+            OUTPUT "'Hello there, I am the blue fire, hows it going? You can scoop some of my fire, or ask for hints'"
+            GET fire_action FROM user
+            CHECK IF fire_action is 1 and "bottle" is in items
+                OUTPUT "You picked up the blue fire!"
+                remove bottle from items
+                add blue fire to items
+            ELSE IF fire_action is 1
+                OUTPUT "You don't have an empty bottle"
+            ELSE IF fire_action is 2
+                OUTPUT different hints
+        ELSE IF action is 10
+            OUTPUT "You walk up to the table. It has a note on it. It says:
+            V - 4
+            V - 1
+            L - 3
+            O - 2
+            G - 6
+            A - 5
+            A - 8
+            I - 7"
+            CHECK IF checked_note is 1:
+                OUTPUT "Strange. . . didn't this note disappear earlier?"
+            OUTPUT "The note slowly fades into nothingness."
+            SET checked_note to 1
+        ELSE IF action is 11: 
+            CALL check_notes(notes)
+        ELSE
+            SET user_health to 40
+            LOOP FOR item in items
+                CHECK If item is bottle, 
+                    add fairy to items
+                    remove bottle from items
+
 DEFINE run_game(none):
     # Runs the game
     OUTPUT "You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground cave. as you aproach, "
     CALL wolfos_combat(user_health, wolfos_health, items, strength_modifier)
-    main_room()
-
-DEFINE main_room(none):
-    # Runs the central room of the game
-    GET action FROM user
+    CALL main_room(items)
+    CHECK IF user_health is less than 1:
+        OUTPUT "too bad"
+    ELSE:
+        OUTPUT "Congradulations! You use the key dropped by the dragon to unlock the door and make your way out"
     
+        
+CALL run_game()

@@ -1,17 +1,52 @@
 # AP Final Project Pseudocode
 
 import random
+import sys as s
+import time as t
 
 user_health = 40
 jump_distance = 1
 strength_modifier = 0
 dexterity_modifier = 0
 user_defence = 15
-wolfos_health = 15
+wolfos_health = 16
 items = ["bottle 1", "fairy"]
 notes = ["Wolfos weaknesses: Simple creature, 15 health"]
 defeated_ghost = False
 defeated_dragon = False
+
+def print(text: any = "", delay: float = 0.005, end = "\n"):
+    """Types out text slowly"""
+    for char in str(text):
+        s.stdout.write(f"{char}")
+        s.stdout.flush()
+        t.sleep(delay)
+    s.stdout.write(end)
+    s.stdout.flush()
+
+def cool_input(prompt: str, delay: float = 0.05):
+  """Types out inputs slowly"""
+  for character in prompt:
+    s.stdout.write(f"{character}")
+    s.stdout.flush()
+    t.sleep(delay)
+  return input()
+
+def idiot_proof(message, low_range: int, high_range : int):
+    while True:
+        true = True
+        while true:
+            try:
+                action = int(cool_input(message))
+            except:
+                print("Invalid input")
+            else: 
+                true = False
+        if action >= low_range and action <= high_range:
+            break
+        else:
+            print("Input out of range")
+    return action
 
 def check_notes(notes):
     print()
@@ -19,7 +54,7 @@ def check_notes(notes):
     for note in notes:
         print(f"    {note}")
     while True:
-        new_note = input("What note would you like to add, type 'done' when finished")
+        new_note = cool_input("What note would you like to add, type 'done' when finished")
         if new_note == "done":
             break
         else:
@@ -29,7 +64,7 @@ def check_notes(notes):
 def wolfos_user_turn(user_health, wolfos_health, strength_modifier):
     """Runs the user's turn against the wolf"""
     print(f"Your current stats are: \nHealth: {user_health} \nArmor Class: 15 \nAttack: D20 + {strength_modifier}")
-    type_attack = int(input("What would you like to do? \n1. Normal Attack \n2. Heal \n3. Check Notebook"))
+    type_attack = idiot_proof("What would you like to do? \n1. Normal Attack \n2. Heal \n3. Check Notebook", 1, 3)
     if type_attack == 1:
         if 8 <= random.randint(1, 20) + strength_modifier:
             damage = random.randint(1, 8) + strength_modifier
@@ -102,7 +137,7 @@ def ghost_combat(user_health, items, dexterity_modifier):
     print(f"Health is currently {user_health}")
     print("The ghost split into 6, which one do you hit 1-6: ", end="")
     while ghost_health > 0 and user_health > 0:
-        ghost_hit = int(input(""))
+        ghost_hit = idiot_proof("", 1, 6)
         if ghost_hit == 3 and random.randint(1, 20) + dexterity_modifier > 10:
             print("You hit the ghost!")
             ghost_health -= 1
@@ -137,7 +172,7 @@ def dragon_combat(user_health, dexterity_modifier, strength_modifier):
     dragon_health = 40
     dragon_location = 1
     while dragon_health > 0 and user_health > 0:
-        dragon_hit = int(input("Would you like to \n1. Shoot the dragon \n2. Hammer it?"))
+        dragon_hit = int(cool_input("Would you like to \n1. Shoot the dragon \n2. Hammer it?"))
         if (dragon_location % 2)+1 == dragon_hit and random.randint(1, 20) + dexterity_modifier + strength_modifier > 12:
             print("You hit the dragon!")
             dragon_health -= random.randint(1, 10) + dexterity_modifier + strength_modifier
@@ -181,6 +216,56 @@ def dragon_combat(user_health, dexterity_modifier, strength_modifier):
                 print("The dragon lunges to the floor")
     return defeated_dragon, user_health
 
+def forest_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def cave_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def electricity_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def castle_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def fire_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def water_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def shadow_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def spirit_room():
+    while True:
+        if defeated_dragon:
+            break
+
+def main_room():
+    """Runs the central room of the game"""
+    while True:
+        if defeated_dragon:
+            break
+        print("")
+        action = int(idiot_proof("What would you like to do: ", 1, 10))
+        if action == 1:
+            forest_room()
+
 def run_game(user_health, items, strength_modifier):
     """Runs the game"""
     while user_health > 0 and not defeated_dragon:
@@ -190,16 +275,11 @@ def run_game(user_health, items, strength_modifier):
             continue
         else:
             print("Now, with the wolfos dead, you enter the tunnel.")
-            print("You enter the room and see a table in the middle, a strange fireplace on the wall and 8 diferent doors.")
+            print("You enter the room and see a table in the middle, a strange blue fireplace on the wall and 8 diferent doors.")
             print("The entrance slams shut behind you. You turn around to see chains coming from each corner towards the center of the large door.")
             print("The chains conects and melt into a large padlock that can only be unlcoked with a specific key.")
             print("You take a second look around the room. You see that the 8 different doors each have an emblem above them.")
             print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
             main_room()
-
-def main_room():
-    """Runs the central room of the game"""
-    print("")
-    action = int(input())
 
 run_game(user_health, items, strength_modifier)

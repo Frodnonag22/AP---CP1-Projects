@@ -212,7 +212,5 @@ DEFINE main_room(items):
             SET checked_note to 1
         ELSE: 
             CALL check_notes(notes)
-        CHECK IF defeated_dragon:
-            END LOOP
 
 DEFINE 
