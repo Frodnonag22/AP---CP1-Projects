@@ -227,7 +227,29 @@ def forest_room():
             break
         elif user_health < 1:
             break
-        
+        action = idiot_proof("You enter a room with 3 trees in it, do you \n1. Climb the first tree \n2. Climb the second tree, \n3. Climb the third tree \n4. Return to the main room ", 1, 4)
+        if action == 1:
+            if "key shard 1" not in items:
+                print("You climb the tree and find a key shard. You pick it up!")
+                items.append("key shard 1")
+            else: 
+                print("You climb the tree and find nothing")
+        elif action == 2:
+            if ice_trap:
+                print("You found what looks like a key shard.")
+                action = idiot_proof("Do you pick it up \n1. Yes \n2. No", 1, 2)
+                if action == 1:
+                    user_health -= 4
+                    print("It was an ice trap. You take 4 damage")
+                    ice_trap == False
+                else: 
+                    print("You didn't pick it up")
+            else:
+                print("You climb the tree and find nothing but a black spot where the false key had been")
+        elif action == 3:
+            print("There is a carving into the top of the tree. It says 2-3-1. . . You wonder what it means.")
+        else:
+            main_room()
 
 def cave_room():
     while True:
@@ -235,6 +257,24 @@ def cave_room():
             break
         elif user_health < 1:
             break
+        print("You enter the room and see a collapsed wall across the room and a bomb flower to your left.", end=" ")
+        action = idiot_proof("Do you \n1. Pick up the bomb \n2. Inspect the collapse \n3. Return to the main room ", 1, 3)
+        if action == 1:
+            print("Bomb has been added to your gear")
+            items.append("bomb")
+        elif action == 2:
+            if "bomb" in items:
+                if "key shard 2" not in items:
+                    items.remove("bomb")
+                    print("The wall blows up, and you can see a box and a hole in the ground. you push the box into the hole. It drops the key shard into your hand from the ceiling.")
+                    items.append("key shard 2")
+                else:
+                    items.remove("bomb")
+                    print("The wall blows up, and everything is exacly how you left it.")
+            else:
+                print("Maybe if you had a bomb, you could blow this up.")
+        else:
+            main_room()
 
 def electricity_room():
     while True:
@@ -242,6 +282,22 @@ def electricity_room():
             break
         elif user_health < 1:
             break
+        print("There are 2 tendrils across a wall of electricity. If you could get past, you might be able to do something. There are also 3 switches just before the wall of electricity.")
+        action = idiot_proof("What do you do \n1. Check the swiches \n2. Return to the main room ", 1, 2)
+        if "key shard 3" not in items and action == 1:
+            switch_order = idiot_proof("What order do you want to hit the switches (ex: 123)", 123, 321)
+            if switch_order == 231:
+                print("The wall of electricity disappears. The two tendrils shrivel. You collect the items they drop. One is a key shard, the other is a strange pair of boots. You put them on. Your jump height doubles.")
+                jump_distance = 2
+                items.append("key shard 3")
+                items.append("boots")
+                print("Returning to main room. . .")
+                main_room()
+            else:
+                "That was not the correct switch order"
+        else:
+            print("Returning to main room")
+            main_room()
 
 def castle_room():
     while True:
@@ -249,6 +305,10 @@ def castle_room():
             break
         elif user_health < 1:
             break
+        if "key shard 4" not in items:
+            print()
+        else:
+            print("This room is completely empty")
 
 def fire_room():
     while True:
@@ -290,7 +350,7 @@ def main_room():
         if action == 1:
             forest_room()
 
-def run_game(user_health, items, strength_modifier):
+def run_game(user_health, items, strength_modifier, wolfos_health, defeated_dragon):
     """Runs the game"""
     while user_health > 0 and not defeated_dragon:
         print("You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground room. As you aproach, ", end="")
@@ -306,4 +366,4 @@ def run_game(user_health, items, strength_modifier):
             print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
             main_room()
 
-run_game(user_health, items, strength_modifier)
+run_game(user_health, items, strength_modifier, defeated_dragon)
