@@ -339,26 +339,39 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
         if "key shard 5" not in items:
             while True:
                 print("You enter a strange room. Along the edges, fire is spewed out in a column of flames. There are also a lot of random columns in the room. you approach two and a wall of flame appears.")
-                print("There are numbers on the floor, if the letter aligns with the code, choose it.")
-                print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
-                direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n3. V", 1, 3)
-                if direction == 3:
-                    direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
-                    if direction == 1:
-                        direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                action = idiot_proof("Do you \n1. Return to the main room \n2. Go through the invisible maze?", 1, 2)
+                if action == 2:
+                    print("There are numbers on the floor, if the letter aligns with the code, choose it.")
+                    print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
+                    direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n3. V", 1, 3)
+                    if direction == 3:
+                        direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                         if direction == 1:
-                            direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                            direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                             if direction == 1:
-                                direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                 if direction == 1:
-                                    direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                    direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                     if direction == 1:
-                                        direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                        direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                         if direction == 1:
-                                            direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                            direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                             if direction == 1:
-                                                print("You finally hit the end of the maze. You pick up the key shard that is at the end of the maze.")
-                                                items.append("key shard 5")
+                                                direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                                if direction == 1:
+                                                    print("You finally hit the end of the maze. You pick up the key shard that is at the end of the maze. \nYou return to the main room.")
+                                                    items.append("key shard 5")
+                                                else:
+                                                    print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze.")
+                                                    user_health -= 6
+                                                    if user_health <= 0 and "fairy" in items:
+                                                        print("Your fairy revived you")
+                                                        user_health = 40
+                                                        items.append("bottle")
+                                                        items.remove("fairy") 
+                                                        break
+                                                    elif user_health <= 0:
+                                                        break
                                             else:
                                                 print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                                 user_health -= 6
@@ -367,6 +380,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                                     user_health = 40
                                                     items.append("bottle")
                                                     items.remove("fairy") 
+                                                    break
+                                                elif user_health <= 0:
                                                     break
                                         else:
                                             print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
@@ -377,6 +392,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                                 items.append("bottle")
                                                 items.remove("fairy") 
                                                 break
+                                            elif user_health <= 0:
+                                                break
                                     else:
                                         print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                         user_health -= 6
@@ -385,6 +402,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                             user_health = 40
                                             items.append("bottle")
                                             items.remove("fairy") 
+                                            break
+                                        elif user_health <= 0:
                                             break
                                 else:
                                     print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
@@ -395,6 +414,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                         items.append("bottle")
                                         items.remove("fairy") 
                                         break
+                                    elif user_health <= 0:
+                                        break
                             else:
                                 print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                 user_health -= 6
@@ -403,6 +424,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                     user_health = 40
                                     items.append("bottle")
                                     items.remove("fairy") 
+                                    break
+                                elif user_health <= 0:
                                     break
                         else:
                             print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
@@ -413,6 +436,8 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                 items.append("bottle")
                                 items.remove("fairy") 
                                 break
+                            elif user_health <= 0:
+                                break
                     else:
                         print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                         user_health -= 6
@@ -422,15 +447,10 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                             items.append("bottle")
                             items.remove("fairy") 
                             break
-                else:
-                    print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
-                    user_health -= 6
-                    if user_health <= 0 and "fairy" in items:
-                        print("Your fairy revived you")
-                        user_health = 40
-                        items.append("bottle")
-                        items.remove("fairy") 
-                        break
+                        elif user_health <= 0:
+                            break
+                if action == 2:
+                    main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
     return defeated_dragon, user_health
 
 def water_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
@@ -441,12 +461,24 @@ def water_room(user_health, jump_distance, strength_modifier, dexterity_modifier
             break
         if "key shard 6" in items:
             print("There is nothing left to do in here. Returning to the main room. . .")
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
         elif "key shard 1" and "key shard 2" and "key shard 4" and "key shard 7" in items:
             print("Water level has risen enough to get the key shard in here. You swim across the gap and grab the key. You quickly swim back across to avoid the water level dropping on you.")
             items.append("key shard 6")
         else:
             print("The water level is not high enough for you to get across. Do you want to try to jump the gap though ", end="")
             action = idiot_proof("1. yes \n2. no", 1, 2)
+            if action == 1:
+                print("You attempt to jump across the entire gap. You touch the very edge, but don't hit.")
+                print("You fall, and fall much too far. You take 4 damage")
+                user_health -= 4
+                if user_health <= 0 and "fairy" in items:
+                    print("Your fairy revived you!")
+                    user_health = 40
+                    items.append("bottle")
+                    items.remove("fairy")
+                elif user_health <= 0:
+                    break
 
 def shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
@@ -454,7 +486,18 @@ def shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifie
             break
         elif user_health < 1:
             break
-        
+        print("There is a subtle slope upwards in this room. Strange shadows lie on the floor. you carefully avoid them. \nYou reach a large pit far too long for any normal person to cross.")
+        action = idiot_proof("Do you want to jump the gap? \n1. Yes \n2. No", 1, 2)
+        if action == 1: 
+            if "boots" in items and "key shard 7" not in items and jump_distance == 2:
+                print("You jump the gap easily. You land almost perfectly to grab the key shard off the altar. \nYou jump back across and go back to the main room in search for more keys.")
+                items.append("key shard 7")
+            elif "boots" in items and "key shard 7" in items and jump_distance == 2:
+                print("You jump across, but there is nothing left to do here. you return to the other side.")
+            else:
+                print("You turn around and head back to the main room.")
+        print("Returning to main room. . .")
+        main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
 def spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
@@ -462,16 +505,24 @@ def spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifie
             break
         elif user_health < 1:
             break
+        if defeated_ghost or "key shard 1" not in items or "key shard 2" not in items or "key shard 3" not in items or "key shard 4" not in items or "key shard 5" not in items or "key shard 6" not in items or "key shard 7" not in items:
+            print("There is nothing to do in here right now")
+        else:
+            defeated_ghost, user_health, items, dexterity_modifier = ghost_combat(user_health, items, dexterity_modifier)
+        main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
 def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     """Runs the central room of the game"""
     while True:
         if defeated_dragon:
             break
+        elif defeated_ghost and not defeated_dragon:
+            print("A large door suddenly appears opposite of the larger door. 8 large peices, shaped perfectly for your key shards. You put the keys in and the door opens to reveal a large open area. When the dragon lunges from the lava pool in the middle")
+            dragon_combat(user_health, dexterity_modifier, strength_modifier)
         elif user_health < 1:
             break
         print("")
-        action = int(idiot_proof("What would you like to do: ", 1, 10))
+        action = int(idiot_proof("What would you like to do, \n1. Enter the forest room \n2. Enter the cave room \n3. Enter the electricity room \n4. Enter the castle room \n5. Enter the fire room \n6. Enter the water room \n7. Enter the shadow room \n8. Enter the spirit room \n9. Check the fireplace \n10. Check the table \n", 1, 10))
         if action == 1:
             forest_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
         elif action == 2:
@@ -482,13 +533,35 @@ def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
             castle_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
         elif action == 5:
             defeated_dragon, user_health = fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 6:
+            water_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 7:
+            shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 8:
+            spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 9: 
+            print("You check the fireplace. The red ice around it is slowly melting.")
+            print("The fireplace then speaks.")
+            print("\"Hello there, I am the blue fire, hows it going? You can ask for hints here\"")
+            action = idiot_proof("1. Ask for hints \n2. Refill bottles and health \n3. Leave ", 1, 2)
+            if action == 1:
+                print("Put the letters in order, and the path shall be opened.")
+                print("231. . . I recognise that pattern. . . For 3 pair")
+            elif action == 2:
+                user_health = 40
+                for item in items:
+                    if item == "bottle":
+                        items.append("fairy")
+                        items.remove("bottle")
+        else:
+            print("You walk up to the table. It has a note on it, it says: \nV - 4 \nV - 1 \nL - 3 \nO - 2 \nG - 5 \nA - 5 \nA - 8 \nI - 7")
     return user_health, defeated_dragon
 
 def run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     """Runs the game"""
     while user_health > 0 and not defeated_dragon:
         print("You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground room. As you aproach, ", end="")
-        """user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)"""
+        user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)
         if user_health <= 0:
             break
         else:
