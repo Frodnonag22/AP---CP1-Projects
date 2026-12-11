@@ -268,7 +268,7 @@ DEFINE fire_room()
         CHECK IF defeated_dragon:
             END LOOP
         OUTPUT "You enter a strange room. Along the edges, fire is spewed out in a column of flames. There are also a lot of random columns in the room. you approach two and a wall of flame appears."
-        OUTPUT "There are numbers on the floor, if the number aligns with the code, choose it."
+        OUTPUT "There are numbers on the floor, if the letter aligns with the code, choose it."
         LOOP for every path in paths
             WHILE True
                 GET direction FROM user

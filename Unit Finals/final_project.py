@@ -306,16 +306,99 @@ def castle_room():
         elif user_health < 1:
             break
         if "key shard 4" not in items:
-            print()
+            print("There's a trio of paintings on the walls here. The first one has a ghost on it.")
+            ghost_action = idiot_proof("Which painting do you want to hit? 1, 2, or 3: ", 1, 3)
+            if ghost_action == 1:
+                print("You nail the ghost in the center of its face. It screams and runs to the third painting on the wall")
+                ghost_action = idiot_proof("Which paining do you hit? 1, 2, or 3: ", 1, 3)
+                if ghost_action == 2:
+                    print("You hit the ghost in the middle of it's chest. It panics and runs to the only painting left on the wall")
+                    ghost_action = idiot_proof("Which paining do you hit? 1, 2, or 3: ", 1, 3)
+                    if ghost_action == 3: 
+                        print("You hit the ghost one more time. The painting falls to the floor. It begins to burn with an eerie purple flame. You see the key shard emerging from the base of the painting. You go over and pick it up. \nOnce you had grabbed it, you returned to the main room")
+                        items.append("key shard 4")
+                        main_room()
+                    else:
+                        print("You fired towards the wrong painting. Something suddenly flashes white, blinding you. Once you awaken, you realize the room has reset.")
+                else:
+                    print("You fired towards the wrong painting. Something suddenly flashes white, blinding you. Once you awaken, you realize the room has reset.")
+            else:
+                print("You fired towards the wrong painting. Something suddenly flashes white, blinding you. Once you awaken, you realize the room has reset.")
+
         else:
-            print("This room is completely empty")
+            print("This room is completely empty now")
+            main_room()
 
 def fire_room():
+    paths = [4, 1, 3, 2, 6, 5, 8, 7]
     while True:
         if defeated_dragon:
             break
         elif user_health < 1:
             break
+        if "key shard 5" not in items:
+            while True:
+                print("You enter a strange room. Along the edges, fire is spewed out in a column of flames. There are also a lot of random columns in the room. you approach two and a wall of flame appears.")
+                print("There are numbers on the floor, if the letter aligns with the code, choose it.")
+                print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
+                direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n 3. V", 1, 3)
+                if direction == 3:
+                    direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                    if direction == 1:
+                        direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                        if direction == 1:
+                            direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                            if direction == 1:
+                                direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                if direction == 1:
+                                    direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                    if direction == 1:
+                                        direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                        if direction == 1:
+                                            direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                            if direction == 1:
+                                                print("You finally hit the end of the maze. You pick up the key shard that is at the end of the maze.")
+                                                items.append("key shard 5")
+                                            else:
+                                                print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                                                user_health -= 6
+                                                if user_health <= 0: 
+                                                    break
+                                        else:
+                                            print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                                            user_health -= 6
+                                            if user_health <= 0: 
+                                                break
+                                    else:
+                                        print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                                        user_health -= 6
+                                        if user_health <= 0: 
+                                            break
+                                else:
+                                    print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                                    user_health -= 6
+                                    if user_health <= 0: 
+                                        break
+                            else:
+                                print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                                user_health -= 6
+                                if user_health <= 0: 
+                                    break
+                        else:
+                            print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                            user_health -= 6
+                            if user_health <= 0: 
+                                break
+                    else:
+                        print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                        user_health -= 6
+                        if user_health <= 0: 
+                            break
+                else:
+                    print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
+                    user_health -= 6
+                    if user_health <= 0: 
+                        break
 
 def water_room():
     while True:
