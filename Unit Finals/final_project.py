@@ -362,42 +362,74 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                                             else:
                                                 print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                                 user_health -= 6
-                                                if user_health <= 0: 
+                                                if user_health <= 0 and "fairy" in items:
+                                                    print("Your fairy revived you")
+                                                    user_health = 40
+                                                    items.append("bottle")
+                                                    items.remove("fairy") 
                                                     break
                                         else:
                                             print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                             user_health -= 6
-                                            if user_health <= 0: 
+                                            if user_health <= 0 and "fairy" in items:
+                                                print("Your fairy revived you")
+                                                user_health = 40
+                                                items.append("bottle")
+                                                items.remove("fairy") 
                                                 break
                                     else:
                                         print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                         user_health -= 6
-                                        if user_health <= 0: 
+                                        if user_health <= 0 and "fairy" in items:
+                                            print("Your fairy revived you")
+                                            user_health = 40
+                                            items.append("bottle")
+                                            items.remove("fairy") 
                                             break
                                 else:
                                     print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                     user_health -= 6
-                                    if user_health <= 0: 
+                                    if user_health <= 0 and "fairy" in items:
+                                        print("Your fairy revived you")
+                                        user_health = 40
+                                        items.append("bottle")
+                                        items.remove("fairy") 
                                         break
                             else:
                                 print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                                 user_health -= 6
-                                if user_health <= 0: 
+                                if user_health <= 0 and "fairy" in items:
+                                    print("Your fairy revived you")
+                                    user_health = 40
+                                    items.append("bottle")
+                                    items.remove("fairy") 
                                     break
                         else:
                             print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                             user_health -= 6
-                            if user_health <= 0: 
+                            if user_health <= 0 and "fairy" in items:
+                                print("Your fairy revived you")
+                                user_health = 40
+                                items.append("bottle")
+                                items.remove("fairy") 
                                 break
                     else:
                         print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                         user_health -= 6
-                        if user_health <= 0: 
+                        if user_health <= 0 and "fairy" in items:
+                            print("Your fairy revived you")
+                            user_health = 40
+                            items.append("bottle")
+                            items.remove("fairy") 
                             break
                 else:
                     print("You walk into a wall of flames, and you burn. \nYou take 6 damage \nThe Hand of Suffering picks you back up and places you in front of the mini-maze")
                     user_health -= 6
-                    if user_health <= 0: 
+                    if user_health <= 0 and "fairy" in items:
+                        print("Your fairy revived you")
+                        user_health = 40
+                        items.append("bottle")
+                        items.remove("fairy") 
                         break
     return defeated_dragon, user_health
 
@@ -407,6 +439,14 @@ def water_room(user_health, jump_distance, strength_modifier, dexterity_modifier
             break
         elif user_health < 1:
             break
+        if "key shard 6" in items:
+            print("There is nothing left to do in here. Returning to the main room. . .")
+        elif "key shard 1" and "key shard 2" and "key shard 4" and "key shard 7" in items:
+            print("Water level has risen enough to get the key shard in here. You swim across the gap and grab the key. You quickly swim back across to avoid the water level dropping on you.")
+            items.append("key shard 6")
+        else:
+            print("The water level is not high enough for you to get across. Do you want to try to jump the gap though ", end="")
+            action = idiot_proof("1. yes \n2. no", 1, 2)
 
 def shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
@@ -414,6 +454,7 @@ def shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifie
             break
         elif user_health < 1:
             break
+        
 
 def spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
