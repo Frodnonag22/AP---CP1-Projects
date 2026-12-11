@@ -4,6 +4,7 @@ import random
 import sys as s
 import time as t
 
+died = False
 user_health = 40
 jump_distance = 1
 strength_modifier = 0
@@ -221,7 +222,7 @@ def dragon_combat(user_health, dexterity_modifier, strength_modifier):
                 print("The dragon lunges to the floor")
     return defeated_dragon, user_health
 
-def forest_room():
+def forest_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
@@ -241,7 +242,7 @@ def forest_room():
                 if action == 1:
                     user_health -= 4
                     print("It was an ice trap. You take 4 damage")
-                    ice_trap == False
+                    ice_trap = False
                 else: 
                     print("You didn't pick it up")
             else:
@@ -249,9 +250,9 @@ def forest_room():
         elif action == 3:
             print("There is a carving into the top of the tree. It says 2-3-1. . . You wonder what it means.")
         else:
-            main_room()
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
-def cave_room():
+def cave_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
@@ -266,7 +267,7 @@ def cave_room():
             if "bomb" in items:
                 if "key shard 2" not in items:
                     items.remove("bomb")
-                    print("The wall blows up, and you can see a box and a hole in the ground. you push the box into the hole. It drops the key shard into your hand from the ceiling.")
+                    print("The wall blows up, and you can see a box and a hole in the ground. you push the box into the hole. It drops the key shard into your hand from the ceiling. You begin to walk away, when the ceiling collapses again, making more rubble")
                     items.append("key shard 2")
                 else:
                     items.remove("bomb")
@@ -274,9 +275,9 @@ def cave_room():
             else:
                 print("Maybe if you had a bomb, you could blow this up.")
         else:
-            main_room()
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
-def electricity_room():
+def electricity_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
@@ -292,14 +293,14 @@ def electricity_room():
                 items.append("key shard 3")
                 items.append("boots")
                 print("Returning to main room. . .")
-                main_room()
+                main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
             else:
                 "That was not the correct switch order"
         else:
             print("Returning to main room")
-            main_room()
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
-def castle_room():
+def castle_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
@@ -311,13 +312,13 @@ def castle_room():
             if ghost_action == 1:
                 print("You nail the ghost in the center of its face. It screams and runs to the third painting on the wall")
                 ghost_action = idiot_proof("Which paining do you hit? 1, 2, or 3: ", 1, 3)
-                if ghost_action == 2:
+                if ghost_action == 3:
                     print("You hit the ghost in the middle of it's chest. It panics and runs to the only painting left on the wall")
                     ghost_action = idiot_proof("Which paining do you hit? 1, 2, or 3: ", 1, 3)
-                    if ghost_action == 3: 
+                    if ghost_action == 2: 
                         print("You hit the ghost one more time. The painting falls to the floor. It begins to burn with an eerie purple flame. You see the key shard emerging from the base of the painting. You go over and pick it up. \nOnce you had grabbed it, you returned to the main room")
                         items.append("key shard 4")
-                        main_room()
+                        main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
                     else:
                         print("You fired towards the wrong painting. Something suddenly flashes white, blinding you. Once you awaken, you realize the room has reset.")
                 else:
@@ -327,10 +328,9 @@ def castle_room():
 
         else:
             print("This room is completely empty now")
-            main_room()
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
 
-def fire_room():
-    paths = [4, 1, 3, 2, 6, 5, 8, 7]
+def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
@@ -341,21 +341,21 @@ def fire_room():
                 print("You enter a strange room. Along the edges, fire is spewed out in a column of flames. There are also a lot of random columns in the room. you approach two and a wall of flame appears.")
                 print("There are numbers on the floor, if the letter aligns with the code, choose it.")
                 print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
-                direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n 3. V", 1, 3)
+                direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n3. V", 1, 3)
                 if direction == 3:
-                    direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                    direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                     if direction == 1:
-                        direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                        direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                         if direction == 1:
-                            direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                            direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                             if direction == 1:
-                                direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                 if direction == 1:
-                                    direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                    direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                     if direction == 1:
-                                        direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                        direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                         if direction == 1:
-                                            direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O\n 3. P", 1, 3)
+                                            direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
                                             if direction == 1:
                                                 print("You finally hit the end of the maze. You pick up the key shard that is at the end of the maze.")
                                                 items.append("key shard 5")
@@ -399,29 +399,30 @@ def fire_room():
                     user_health -= 6
                     if user_health <= 0: 
                         break
+    return defeated_dragon, user_health
 
-def water_room():
+def water_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
         elif user_health < 1:
             break
 
-def shadow_room():
+def shadow_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
         elif user_health < 1:
             break
 
-def spirit_room():
+def spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     while True:
         if defeated_dragon:
             break
         elif user_health < 1:
             break
 
-def main_room():
+def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     """Runs the central room of the game"""
     while True:
         if defeated_dragon:
@@ -431,15 +432,24 @@ def main_room():
         print("")
         action = int(idiot_proof("What would you like to do: ", 1, 10))
         if action == 1:
-            forest_room()
+            forest_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 2:
+            cave_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 3:
+            electricity_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 4:
+            castle_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        elif action == 5:
+            defeated_dragon, user_health = fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+    return user_health, defeated_dragon
 
-def run_game(user_health, items, strength_modifier, wolfos_health, defeated_dragon):
+def run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
     """Runs the game"""
     while user_health > 0 and not defeated_dragon:
         print("You are walking through a thick forest with mist surrounding you. You approach a tunnel that leads to a large underground room. As you aproach, ", end="")
-        user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)
+        """user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)"""
         if user_health <= 0:
-            continue
+            break
         else:
             print("Now, with the wolfos dead, you enter the tunnel.")
             print("You enter the room and see a table in the middle, a strange blue fireplace on the wall and 8 diferent doors.")
@@ -447,6 +457,10 @@ def run_game(user_health, items, strength_modifier, wolfos_health, defeated_drag
             print("The chains conects and melt into a large padlock that can only be unlcoked with a specific key.")
             print("You take a second look around the room. You see that the 8 different doors each have an emblem above them.")
             print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
-            main_room()
+            user_health, defeated_dragon = main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+    if user_health <= 0:
+        print("You died")
+    else:
+        print("Congradulations, you won!")
 
-run_game(user_health, items, strength_modifier, defeated_dragon)
+run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)

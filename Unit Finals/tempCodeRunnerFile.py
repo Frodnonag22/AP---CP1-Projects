@@ -1,0 +1,1 @@
+user_health, strength_modifier, items = wolfos_combat(user_health, wolfos_health, items, strength_modifier)
