@@ -72,7 +72,7 @@ def wolfos_user_turn(user_health, wolfos_health, strength_modifier):
     print(f"Your current stats are: \nHealth: {user_health} \nArmor Class: 15 \nAttack: D20 + {strength_modifier}")
     type_attack = idiot_proof("What would you like to do? \n1. Normal Attack \n2. Heal \n3. Check Notebook ", 1, 3)
     if type_attack == 1:
-        if 8 <= random.randint(1, 20) + strength_modifier:
+        if 6 <= random.randint(1, 20) + strength_modifier:
             damage = random.randint(1, 8) + strength_modifier
             wolfos_health -= damage
             print(f"You dealt {damage} damage to the Wolfos")
@@ -345,20 +345,20 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                     print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
                     direction = idiot_proof("You walk up to the first path. There are 3 letters, choose one: \n1. F \n2. H \n3. V", 1, 3)
                     if direction == 3:
-                        direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
-                        if direction == 1:
-                            direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                        direction = idiot_proof("You walk up to the second path. There are 3 letters, choose one: \n1. W \n2. O \n3. P", 1, 3)
+                        if direction == 2:
+                            direction = idiot_proof("You walk up to the third path. There are 3 letters, choose one: \n1. L \n2. F \n3. E", 1, 3)
                             if direction == 1:
-                                direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
-                                if direction == 1:
-                                    direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                direction = idiot_proof("You walk up to the fourth path. There are 3 letters, choose one: \n1. N \n2. I \n3. V", 1, 3)
+                                if direction == 3:
+                                    direction = idiot_proof("You walk up to the fifth path. There are 3 letters, choose one: \n1. A \n2. S \n3. P", 1, 3)
                                     if direction == 1:
-                                        direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
-                                        if direction == 1:
-                                            direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
+                                        direction = idiot_proof("You walk up to the sixth path. There are 3 letters, choose one: \n1. W \n2. G \n3. Q", 1, 3)
+                                        if direction == 2:
+                                            direction = idiot_proof("You walk up to the seventh path. There are 3 letters, choose one: \n1. I \n2. J \n3. P", 1, 3)
                                             if direction == 1:
-                                                direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. W \n2.  O \n3. P", 1, 3)
-                                                if direction == 1:
+                                                direction = idiot_proof("You walk up to the eighth path. There are 3 letters, choose one: \n1. R \n2. F \n3. A", 1, 3)
+                                                if direction == 3:
                                                     print("You finally hit the end of the maze. You pick up the key shard that is at the end of the maze. \nYou return to the main room.")
                                                     items.append("key shard 5")
                                                 else:
@@ -451,6 +451,9 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                             break
                 if action == 2:
                     main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
+        else:
+            print("There's nothing left to do here. \n Returning to main room")
+            main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
     return defeated_dragon, user_health
 
 def water_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon):
@@ -543,7 +546,7 @@ def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
             print("You check the fireplace. The red ice around it is slowly melting.")
             print("The fireplace then speaks.")
             print("\"Hello there, I am the blue fire, hows it going? You can ask for hints here\"")
-            action = idiot_proof("1. Ask for hints \n2. Refill bottles and health \n3. Leave ", 1, 2)
+            action = idiot_proof("1. Ask for hints \n2. Refill bottles and health \n3. Leave ", 1, 3)
             if action == 1:
                 print("Put the letters in order, and the path shall be opened.")
                 print("231. . . I recognise that pattern. . . For 3 pair")
@@ -568,13 +571,13 @@ def run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, 
             print("Now, with the wolfos dead, you enter the tunnel.")
             print("You enter the room and see a table in the middle, a strange blue fireplace on the wall and 8 diferent doors.")
             print("The entrance slams shut behind you. You turn around to see chains coming from each corner towards the center of the large door.")
-            print("The chains conects and melt into a large padlock that can only be unlcoked with a specific key.")
+            print("The chains connect in the center and begin to melt into a large padlock that can only be unlocked with a specific key.")
             print("You take a second look around the room. You see that the 8 different doors each have an emblem above them.")
             print("The first with a tree \nThe second with a cave \nThe third with a lightning bolt \nThe fourth with a castle \nThe fifth with a fire \nThe sixth with a water droplet \nThe seventh with a dark orb \nThe eighth with a dark purple ghost")
             user_health, defeated_dragon = main_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
     if user_health <= 0:
         print("You died")
     else:
-        print("Congradulations, you won!")
+        print("Congratulations, you won!")
 
 run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolfos_health, items, notes, ice_trap, defeated_ghost, defeated_dragon)
