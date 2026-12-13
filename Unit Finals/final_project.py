@@ -393,7 +393,7 @@ def fire_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                     break
                 if user_health <= 0:
                     break
-                action = idiot_proof("Do you \n1. Return to the main room \n2. Go through the invisible maze \n", 1, 2)
+                action = idiot_proof("Do you \n1. Return to the main room \n2. Go through the maze of fire \n", 1, 2)
                 if action == 2:
                     print("There are numbers on the floor, if the letter aligns with the code, choose it.")
                     print("If you hit the wrong one, you will be lifted by the Hand of Suffering back to the start of the mini-maze")
