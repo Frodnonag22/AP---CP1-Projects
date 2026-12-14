@@ -630,7 +630,7 @@ def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
             break
         elif defeated_ghost and not defeated_dragon:
             print("The dragon becons you.")
-            action = idiot_proof("Do you enter \b1. Yes\n2. No \n", 1, 2)
+            action = idiot_proof("Do you enter \n1. Yes\n2. No \n", 1, 2)
             if action == 1:
                 defeated_dragon, user_health = dragon_combat(user_health, dexterity_modifier, strength_modifier)
                 break
@@ -664,11 +664,11 @@ def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
             print("You step into a strangely quiet chamber. The walls are decorated with faded golden patterns, and a pale yellow light fills the room.\nSeveral ghostly figures drift aimlessly through the air. Unlike the spirits you might expect, these ones seem weak and withered, their forms slowly fading away.\nAt the far end of the chamber stands an empty stone pedestal.\nThe room feels different from the others. There is no obvious puzzle, no treasure, and no apparent way forward.\nYet something tells you this chamber is important.\nYou feel as though you are being watched.")
             user_health, defeated_dragon = spirit_room(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolf_health, items, notes, ice_trap, defeated_ghost, defeated_dragon, bomb_count, type_speed)
         elif action == 9: 
-            print("\"A strange blue flame flickers inside the fireplace. As you approach, the flames suddenly grow taller.\n\"Well, well! A visitor! It's been quite some time since I've seen one of you.\"\nThe fire crackles cheerfully.\n\"Don't look so surprised! I may be stuck in this fireplace, but that doesn't mean I can't help. If you're feeling lost, I can offer a few hints.\"\nThe flames briefly turn purple.\n\"Just... be careful where you wander. Not everything in this place wants you to leave.\"")
+            print("A strange blue flame flickers inside the fireplace. As you approach, the flames suddenly grow taller.\n\"Well, well! A visitor! It's been quite some time since I've seen one of you.\"\nThe fire crackles cheerfully.\n\"Don't look so surprised! I may be stuck in this fireplace, but that doesn't mean I can't help. If you're feeling lost, I can offer a few hints.\"\nThe flames briefly turn purple.\n\"Just... be careful where you wander. Not everything in this place wants you to leave.\"")
             action = idiot_proof("1. Ask for hints \n2. Refill bottles and health \n3. Leave \n", 1, 3)
             if action == 1:
                 print("Put the letters in order, and the path shall be opened.")
-                print("The switches in the electricity room are only unlocked with a code forund in another room.")
+                print("The switches in the electricity room are only unlocked with a code found in another room.")
                 print("The Remnant's favorite number is 3")
             elif action == 2:
                 print("Refilling. . .")
