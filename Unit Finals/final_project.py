@@ -66,7 +66,7 @@ while True:
         try:
             type_speed = float(input("What typing speed would you like, 0.05 is the default, slowest speed possible is 0.5, fastest is 0.0025: "))
         except:
-            print("Invalid input")
+            cool_print("Invalid input")
         else:
             break
     if type_speed < 0.0025 or type_speed > 0.5:
