@@ -102,6 +102,7 @@ def print(text: any = "", delay: float = type_speed, end = "\n"):
     s.stdout.flush()
 
 print("This is how fast all text will be typed for the game", type_speed)
+clear_terminal()
 
 def cool_input(prompt: str, delay: float = type_speed):
     """Types out inputs slowly"""
