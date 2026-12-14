@@ -18,7 +18,36 @@ ice_trap = True
 defeated_ghost = False
 defeated_dragon = False
 
-def print(text: any = "", delay: float = 0.05, end = "\n"):
+def clear_terminal():
+    """clears the terminal"""
+    print("\033[H\033[J", end="")
+
+clear_terminal()
+
+red = "\033[38;5;196m"
+green = "\033[38;5;46m"
+reset = "\033[0m"
+
+for i in range(1, 201):
+    clear_terminal()
+    if i < 51:
+        print(f"Loading assets. . . \n ")
+    elif i < 101:
+        print(f"Rendering 8K ultra-HD text. . . \n ")
+    elif i < 151:
+        print(f"Downloading more RAM for the dictionary. . .\n ")
+    else:
+        print(f"Compiling imaginary graphics. . .\n ")
+    print(f"{green}{'█' * i}{red}{'█' * (200 - i)}{reset}")
+    t.sleep(0.05)
+    clear_terminal()
+
+print("Done!\n")
+print(f"{green}{'█' * 200}{red}{'█' * (200 - 200)}{reset}")
+t.sleep(5)
+clear_terminal()
+
+def cool_print(text: any = "", delay: float = 0.05, end = "\n"):
     """Types out text slowly"""
     for char in str(text):
         s.stdout.write(f"{char}")
@@ -29,8 +58,8 @@ def print(text: any = "", delay: float = 0.05, end = "\n"):
     s.stdout.write(end)
     s.stdout.flush()
 
-print("This is the default typing speed")
-print("WARNING: THIS CANNOT BE CHANGED!")
+cool_print("This is the default typing speed")
+cool_print("WARNING: THIS CANNOT BE CHANGED!")
 
 while True:
     while True:
@@ -41,9 +70,25 @@ while True:
         else:
             break
     if type_speed < 0.0025 or type_speed > 0.5:
-        print("Input out of range")
+        cool_print("Input out of range")
     else:
         break
+
+def clear_terminal():
+    """clears the terminal"""
+    print("\033[H\033[J", end="")
+
+for i in range(1, 201):
+    clear_terminal()
+    print(f"Applying text speed. . . \n ")
+    print(f"{green}{'█' * i}{red}{'█' * (200 - i)}{reset}")
+    t.sleep(0.05)
+    clear_terminal()
+
+print("Done!\n")
+print(f"{green}{'█' * 200}{red}{'█' * (200 - 200)}{reset}")
+t.sleep(5)
+clear_terminal()
 
 def print(text: any = "", delay: float = type_speed, end = "\n"):
     """Types out text slowly"""
@@ -57,12 +102,6 @@ def print(text: any = "", delay: float = type_speed, end = "\n"):
     s.stdout.flush()
 
 print("This is how fast all text will be typed for the game", type_speed)
-
-def clear_terminal():
-    """clears the terminal"""
-    print("\033[H\033[J", end="")
-
-clear_terminal()
 
 def cool_input(prompt: str, delay: float = type_speed):
     """Types out inputs slowly"""
@@ -638,7 +677,7 @@ def main_room(user_health, jump_distance, strength_modifier, dexterity_modifier,
                         items.append("fairy")
                         items.remove("bottle")
         else:
-            print("You walk up to the table. It has a note on it, it says: \nI - 4 \nI - 1 \nN - 3 \nG - 2 \nO - 6 \nV - 5 \nR - 8 \nN - 7")
+            print("You walk up to the table. It has a note on it, it says: \nI - 4 \nI - 1 \nN - 3 \nG - 2 \nO - 6 \nV - 5 \nN - 8 \nR - 7")
     return user_health, defeated_dragon
 
 def run_game(user_health, jump_distance, strength_modifier, dexterity_modifier, user_defence, wolf_health, items, notes, ice_trap, defeated_ghost, defeated_dragon, bomb_count, type_speed):
